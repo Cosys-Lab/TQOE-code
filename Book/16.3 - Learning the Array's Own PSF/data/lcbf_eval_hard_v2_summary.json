@@ -1,0 +1,105 @@
+{
+ "DAS": {
+  "frac_near_truth": 0.24665380760663996,
+  "frac_sem": 0.00277822203972024,
+  "contrast_db": 17.25656047418946,
+  "width6db_median_deg": 16.0
+ },
+ "DMAS3+CF": {
+  "frac_near_truth": 0.6312064679310204,
+  "frac_sem": 0.007685531591404403,
+  "contrast_db": 24.76420878446776,
+  "width6db_median_deg": 8.0
+ },
+ "Nominal, B = 32": {
+  "frac_near_truth": 0.5888046718027408,
+  "frac_sem": 0.0077221445260760805,
+  "contrast_db": 23.874738914158797,
+  "width6db_median_deg": 7.0
+ },
+ "Full, B = 32": {
+  "frac_near_truth": 0.5657672838899718,
+  "frac_sem": 0.007688733026912489,
+  "contrast_db": 23.43488713258288,
+  "width6db_median_deg": 7.0
+ },
+ "Oracle, B = 32": {
+  "frac_near_truth": 0.5852450279572191,
+  "frac_sem": 0.00769134370811461,
+  "contrast_db": 23.81256330891697,
+  "width6db_median_deg": 7.0
+ },
+ "Full w/o MF, B = 32": {
+  "frac_near_truth": 0.5656763723259237,
+  "frac_sem": 0.007636945680301,
+  "contrast_db": 23.424033586397037,
+  "width6db_median_deg": 7.0
+ },
+ "Full w/o mic, B = 32": {
+  "frac_near_truth": 0.5597201895058254,
+  "frac_sem": 0.007596894569178369,
+  "contrast_db": 23.312149696922276,
+  "width6db_median_deg": 8.0
+ },
+ "Full w/o pos, B = 32": {
+  "frac_near_truth": 0.5647245347108835,
+  "frac_sem": 0.007671841283815918,
+  "contrast_db": 23.418914223892944,
+  "width6db_median_deg": 7.0
+ },
+ "Full w/o beams, B = 32": {
+  "frac_near_truth": 0.5833390268636568,
+  "frac_sem": 0.007684297153955332,
+  "contrast_db": 23.766652871847377,
+  "width6db_median_deg": 7.0
+ },
+ "Full, ideal decoder, B = 32": {
+  "frac_near_truth": 0.5963407301927252,
+  "frac_sem": 0.0078169157967213,
+  "contrast_db": 24.031099905587006,
+  "width6db_median_deg": 7.0
+ },
+ "Nominal + oracle dec., B = 32": {
+  "frac_near_truth": 0.5732006008355122,
+  "frac_sem": 0.008405499037876903,
+  "contrast_db": 23.58585629828295,
+  "width6db_median_deg": 7.0
+ },
+ "Oracle + oracle dec., B = 32": {
+  "frac_near_truth": 0.6051066426367703,
+  "frac_sem": 0.008616997962310203,
+  "contrast_db": 24.248108364943874,
+  "width6db_median_deg": 7.0
+ },
+ "v1 Nominal, B = 32": {
+  "frac_near_truth": 0.5836856032848791,
+  "frac_sem": 0.007703784318690753,
+  "contrast_db": 23.774446429540216,
+  "width6db_median_deg": 8.0
+ },
+ "v1 Full, B = 32": {
+  "frac_near_truth": 0.5749248483709241,
+  "frac_sem": 0.007607210143663809,
+  "contrast_db": 23.60617741317969,
+  "width6db_median_deg": 8.0
+ },
+ "v1 Oracle, B = 32": {
+  "frac_near_truth": 0.5745274282371272,
+  "frac_sem": 0.007692634306742027,
+  "contrast_db": 23.608306908801424,
+  "width6db_median_deg": 7.0
+ },
+ "v1 Nominal 181, ideal dec.": {
+  "frac_near_truth": 0.5746471452928558,
+  "frac_sem": 0.007628372627702376,
+  "contrast_db": 23.598758012568222,
+  "width6db_median_deg": 8.0
+ },
+ "v1 Full 181": {
+  "frac_near_truth": 0.585352368835932,
+  "frac_sem": 0.00786025381145805,
+  "contrast_db": 23.809943056431656,
+  "width6db_median_deg": 8.0
+ },
+ "_source": "2026 - Learned Compressive Beamforming/results/eval/eval_hard_v2.json @ e187e3d, reduced to the summary metrics"
+}

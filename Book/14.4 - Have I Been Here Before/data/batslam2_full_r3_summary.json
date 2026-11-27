@@ -1,0 +1,58 @@
+{
+  "n_pulses": 6427,
+  "n_templates": 1165,
+  "n_links": 2958,
+  "link_precision": 0.9989858012170385,
+  "n_false_links": 3,
+  "revisit_coverage": 0.8353111432706223,
+  "n_hypotheses_committed": 39,
+  "n_bad_commits": 0,
+  "n_rejected_links": 62,
+  "rejected_links_false_frac": 0.032258064516129004,
+  "n_link_events": 42,
+  "n_rejected_implausible": 2,
+  "ate_odometry": {
+    "rmse_m": 7.529421380671348,
+    "max_m": 14.670663112878904,
+    "final_m": 6.335840794563453,
+    "rmse_deg": 39.24373760289504
+  },
+  "ate_slam_online": {
+    "rmse_m": 0.7770352116979976,
+    "max_m": 1.9615781817004068,
+    "final_m": 0.9881052222283223,
+    "rmse_deg": 2.6393681512660745
+  },
+  "ate_slam": {
+    "rmse_m": 0.7768347711387782,
+    "max_m": 1.9611298880920496,
+    "final_m": 0.9881801776634024,
+    "rmse_deg": 2.638978211011555
+  },
+  "ate_slam_aligned": {
+    "rmse_m": 0.25079835099584646,
+    "max_m": 0.8422896750306983,
+    "final_m": 0.3219623432371572,
+    "rmse_deg": 2.094487812579179
+  },
+  "collapse_odometry": {
+    "median_ratio": 1.0113105581360984,
+    "p05_ratio": 0.6663817522922565,
+    "frac_collapsed": 0.020116655313351498,
+    "frac_fused": 0.001287891689373297
+  },
+  "collapse_slam": {
+    "median_ratio": 1.0121816955556833,
+    "p05_ratio": 0.9869193377063646,
+    "frac_collapsed": 0.0,
+    "frac_fused": 0.0
+  },
+  "_runtime": 839.6619818210602,
+  "_spec": {
+    "name": "full__r3_b0_s1",
+    "dataset": "C:/Users/Jan/BatSLAM2_data/hc_indoor_r3.mat",
+    "config": {},
+    "odom_bias_factor": 0.0,
+    "odom_seed": 1
+  }
+}

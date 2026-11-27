@@ -1,0 +1,20 @@
+{
+  "source": "2026 - Multimodal GS, doc/tex/results_numbers.tex (report 'Multimodal Gaussian Splatting of Camera and Sonar - Hall and Forest', draft 2026-11-18_0329), project commit 3ba272d. Held-out 6 s blocks, sonar metrics on DMAS5-CF energyscapes of the eRTIS. Hall: table 'tab:hall' (three seeds on the L40S machine, mean). Forest: table 'tab:forest' (L40S machine, single seeds, tree + glints two seeds).",
+  "columns": ["sonar_loss", "echo_range_error_m", "side_echo_found"],
+  "hall": {
+    "nearest training view": [2.61, 0.55, 0.43],
+    "joint, lobe": [2.03, 0.63, 0.31],
+    "joint, tree + glints": [1.83, 0.80, 0.26],
+    "joint, tree + glints + Lambert": [1.85, 0.60, 0.33]
+  },
+  "forest": {
+    "nearest training view": [2.38, 0.45, 0.35],
+    "joint, lobe": [1.87, 0.48, 0.44],
+    "joint, tree + glints": [1.65, 0.60, 0.44],
+    "joint, tree + glints + Lambert": [1.61, 0.50, 0.47]
+  },
+  "hall_camera_psnr_db": {"nearest training view": 17.90, "camera only": 18.36, "joint, tree + glints": 18.64},
+  "hall_frames": {"train_frames": 1190, "test_frames": 297, "train_captures": 1029, "test_captures": 255},
+  "directions": 2293,
+  "range_bins": 118
+}

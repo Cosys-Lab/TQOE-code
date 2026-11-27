@@ -1,0 +1,105 @@
+{
+ "source": "2026 - RTISSLAM 3D/paper/numbers.json, key odometry (commit 40d2a83). Forest drive forest_seq1, Trondheim, 545 m, against a gravity-aligned 3D lidar SLAM reference. RPE = relative pose error over segments of the given length, RMS over all segment starts.",
+ "odometry": {
+  "Wheels + Gyroscope": {
+   "rpe": {
+    "2m": {
+     "trans_rmse_m": 0.14971652628411283,
+     "z_rmse_m": 0.06916662309025662,
+     "rot_rmse_deg": 0.8870408250644694,
+     "segments": 1204,
+     "xy_rmse_m": 0.13278183796314852
+    },
+    "5m": {
+     "trans_rmse_m": 0.30776847832906284,
+     "z_rmse_m": 0.16031728009392807,
+     "rot_rmse_deg": 1.3235553770113477,
+     "segments": 1198,
+     "xy_rmse_m": 0.26271620801974105
+    },
+    "10m": {
+     "trans_rmse_m": 0.5568878140777476,
+     "z_rmse_m": 0.3150839570916844,
+     "rot_rmse_deg": 1.8643384039437496,
+     "segments": 1189,
+     "xy_rmse_m": 0.4591798530551373
+    },
+    "20m": {
+     "trans_rmse_m": 0.9328140894158656,
+     "z_rmse_m": 0.5615921596364025,
+     "rot_rmse_deg": 2.444166484034433,
+     "segments": 1171,
+     "xy_rmse_m": 0.7448196906954542
+    },
+    "40m": {
+     "trans_rmse_m": 1.4039573579393558,
+     "z_rmse_m": 0.9503861010867033,
+     "rot_rmse_deg": 2.0706884038318685,
+     "segments": 1128,
+     "xy_rmse_m": 1.0333743376788835
+    }
+   },
+   "dead_reckoning": {
+    "ate3d_m": 3.915100190700337,
+    "ate_xy_m": 2.4266159026547367,
+    "z_rmse_m": 3.0723842149387752,
+    "xy_max_m": 4.051927937509352,
+    "roll_rmse_deg": 1.2038067891136428,
+    "pitch_rmse_deg": 0.9700615091045515,
+    "fit6_ate3d_m": 3.8959953415319855,
+    "fit6_z_rmse_m": 2.948358913684025,
+    "fit6_tilt_deg": 3.004528903993411
+   }
+  },
+  "3D Acoustic Odometry (Ours)": {
+   "rpe": {
+    "2m": {
+     "trans_rmse_m": 0.16044444629700677,
+     "z_rmse_m": 0.06617619659890951,
+     "rot_rmse_deg": 0.8834023631973714,
+     "segments": 1204,
+     "xy_rmse_m": 0.14616131961382794
+    },
+    "5m": {
+     "trans_rmse_m": 0.27875622803437244,
+     "z_rmse_m": 0.15339496313504375,
+     "rot_rmse_deg": 1.3123661207316317,
+     "segments": 1198,
+     "xy_rmse_m": 0.23275527910822907
+    },
+    "10m": {
+     "trans_rmse_m": 0.44414432138800763,
+     "z_rmse_m": 0.2995900735332805,
+     "rot_rmse_deg": 1.8419040561997027,
+     "segments": 1189,
+     "xy_rmse_m": 0.3278871239642347
+    },
+    "20m": {
+     "trans_rmse_m": 0.6940946237517679,
+     "z_rmse_m": 0.5291037989434381,
+     "rot_rmse_deg": 2.4026260383989686,
+     "segments": 1171,
+     "xy_rmse_m": 0.44923993217959834
+    },
+    "40m": {
+     "trans_rmse_m": 1.0732225120851586,
+     "z_rmse_m": 0.8897878171199449,
+     "rot_rmse_deg": 2.0020464965541187,
+     "segments": 1128,
+     "xy_rmse_m": 0.6000701633570045
+    }
+   },
+   "dead_reckoning": {
+    "ate3d_m": 3.383456838686537,
+    "ate_xy_m": 1.7708665749425236,
+    "z_rmse_m": 2.8830212890310105,
+    "xy_max_m": 3.3976145180237887,
+    "roll_rmse_deg": 1.189085882831392,
+    "pitch_rmse_deg": 0.9746179383895791,
+    "fit6_ate3d_m": 3.360116045723062,
+    "fit6_z_rmse_m": 2.811751084354442,
+    "fit6_tilt_deg": 2.8337218811673486
+   }
+  }
+ }
+}

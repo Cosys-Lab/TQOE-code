@@ -1,0 +1,70 @@
+{
+  "n_pulses": 6427,
+  "n_templates": 1045,
+  "n_links": 16743,
+  "link_precision": 0.9735411813892373,
+  "n_false_links": 443,
+  "revisit_coverage": 0.7968162083936324,
+  "n_hypotheses_committed": 505,
+  "n_bad_commits": 63,
+  "n_rejected_links": 0,
+  "rejected_links_false_frac": NaN,
+  "n_link_events": 0,
+  "n_rejected_implausible": 0,
+  "ate_odometry": {
+    "rmse_m": 7.529421380671348,
+    "max_m": 14.670663112878904,
+    "final_m": 6.335840794563453,
+    "rmse_deg": 39.24373760289504
+  },
+  "ate_slam_online": {
+    "rmse_m": 7.997322162802685,
+    "max_m": 21.886412832339605,
+    "final_m": 5.162444338104599,
+    "rmse_deg": 29.529569044762173
+  },
+  "ate_slam": {
+    "rmse_m": 7.997322162802685,
+    "max_m": 21.886412832339605,
+    "final_m": 5.162444338104599,
+    "rmse_deg": 29.529569044762173
+  },
+  "ate_slam_aligned": {
+    "rmse_m": 2.4626845950207095,
+    "max_m": 13.464682394720745,
+    "final_m": 1.5977222245914662,
+    "rmse_deg": 16.967358474472693
+  },
+  "collapse_odometry": {
+    "median_ratio": 1.0113105581360984,
+    "p05_ratio": 0.6663817522922565,
+    "frac_collapsed": 0.020116655313351498,
+    "frac_fused": 0.001287891689373297
+  },
+  "collapse_slam": {
+    "median_ratio": 0.9396865115002093,
+    "p05_ratio": 0.7092402210130724,
+    "frac_collapsed": 0.01650842983651226,
+    "frac_fused": 0.0006918426430517711
+  },
+  "_runtime": 1210.7826435565948,
+  "_spec": {
+    "name": "naive__r3_b0_s1",
+    "dataset": "C:/Users/Jan/BatSLAM2_data/hc_indoor_r3.mat",
+    "config": {
+      "recognition": {
+        "min_pairs": 1,
+        "min_templates": 1,
+        "commit_evidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "defer_correction_m": null,
+        "plausibility_chi2": null
+      },
+      "graph": {
+        "link_management": false
+      }
+    },
+    "odom_bias_factor": 0.0,
+    "odom_seed": 1
+  }
+}

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the book."
+title: "The Questions of an Echolocator: code and data"
+type: software
+authors:
+  - family-names: Steckel
+    given-names: Jan
+    affiliation: "Cosys-Lab, University of Antwerp"
+license: MIT
+repository-code: "https://github.com/Cosys-Lab/TQOE-code"
+preferred-citation:
+  type: book
+  title: "The Questions of an Echolocator: In-Air Sonar in Bats and Machines"
+  authors:
+    - family-names: Steckel
+      given-names: Jan
+  year: 2026

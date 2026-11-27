@@ -1,0 +1,6 @@
+{
+  "source": "2026 - Bat ERTF Meshes (commit 86b4c27), data/meshes/dataset/Phyllostomus_discolor.stl and batertf.paths.species()['pdisc']; metres, head frame x forward, y left, z up",
+  "ear_left": [-0.01127247, 0.00720745, -0.001286368],
+  "ear_right": [-0.01024794, -0.009444119, -0.004423367],
+  "nostrils": [[0.01293555, 0.001705477, -0.01148249], [0.01269087, 0.003662645, -0.01144696]]
+}

@@ -1,0 +1,1233 @@
+[
+ {
+  "chapter": "00.3 - The Questions of an Echolocator",
+  "title": "The Questions of an Echolocator",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 1,
+  "figures": [
+   "questions.pdf"
+  ]
+ },
+ {
+  "chapter": "00.5 - Frames and Conventions",
+  "title": "Frames and Conventions",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 2,
+  "figures": [
+   "attitude.pdf",
+   "bathead.pdf",
+   "farfield.pdf",
+   "frame.pdf"
+  ]
+ },
+ {
+  "chapter": "01.1 - Why Sonar in Air",
+  "title": "Why Sonar in Air?",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [
+   "rtis.py"
+  ],
+  "seconds": 13,
+  "figures": [
+   "denies.pdf",
+   "ladder.pdf",
+   "message.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "01.2 - The RTIS Family",
+  "title": "The RTIS Family: the Sensors of This Book",
+  "run": [
+   "paper_figures.py",
+   "make_figures.py"
+  ],
+  "modules": [
+   "rtis.py"
+  ],
+  "seconds": 18,
+  "figures": [
+   "ertis.pdf",
+   "family.pdf",
+   "hiris_measured.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "photos.pdf",
+   "ula.pdf"
+  ]
+ },
+ {
+  "chapter": "02.1 - Sound in Air",
+  "title": "Sound in Air",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 13,
+  "figures": [
+   "absorption.pdf",
+   "broadband.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "sizes.pdf",
+   "speed.pdf",
+   "spreading.pdf",
+   "warp.pdf"
+  ]
+ },
+ {
+  "chapter": "02.2 - Sonar Is Loud, Please Take Care",
+  "title": "Sonar Is Loud, Please Take Care",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 2,
+  "figures": [
+   "demod.pdf",
+   "message.pdf",
+   "nearfield.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "03.1 - Mirrors and Scatterers",
+  "title": "Mirrors and Scatterers",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 18,
+  "figures": [
+   "band.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "plate_range.pdf",
+   "roughness.pdf",
+   "shapes.pdf"
+  ]
+ },
+ {
+  "chapter": "03.2 - How Small Can We See",
+  "title": "How Small Can We See?",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 31,
+  "figures": [
+   "band.pdf",
+   "broadband.pdf",
+   "detect.pdf",
+   "fingerprint.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "objects.tex",
+   "regimes.pdf"
+  ]
+ },
+ {
+  "chapter": "03.3 - The Sonar Equation",
+  "title": "The Sonar Equation",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 8,
+  "figures": [
+   "band.pdf",
+   "budget.pdf",
+   "ertis.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "shapes.pdf"
+  ]
+ },
+ {
+  "chapter": "04.1 - The Matched Filter",
+  "title": "The Matched Filter",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 9,
+  "figures": [
+   "carrier.pdf",
+   "compress.pdf",
+   "ertis.pdf",
+   "gain.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "scene.pdf",
+   "windows.pdf"
+  ]
+ },
+ {
+  "chapter": "04.2 - Range or Doppler",
+  "title": "Range or Doppler? Choosing the Call",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [
+   "ambiguity.py"
+  ],
+  "seconds": 7,
+  "figures": [
+   "amb_CW.pdf",
+   "amb_HFM.pdf",
+   "amb_LFM.pdf",
+   "amb_MS.pdf",
+   "calls.pdf",
+   "numbers.tex",
+   "summary.pdf",
+   "tf.pdf"
+  ]
+ },
+ {
+  "chapter": "04.3 - Velocity Estimation in One Ping",
+  "title": "Velocity Estimation in One Ping",
+  "run": [
+   "paper_figures.py",
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 200,
+  "figures": [
+   "bank.pdf",
+   "k22.pdf",
+   "limits.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "resolution.pdf",
+   "scene.pdf"
+  ]
+ },
+ {
+  "chapter": "05.1 - A Bat's Sonar in Numbers",
+  "title": "A Bat's Sonar in Numbers",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [
+   "bats.py",
+   "rtis.py"
+  ],
+  "seconds": 11,
+  "figures": [
+   "calls.pdf",
+   "message.pdf",
+   "numbers.pdf",
+   "numbers.tex",
+   "piston.pdf"
+  ]
+ },
+ {
+  "chapter": "05.2 - Fluttering Wings, Fluttering Echoes",
+  "title": "Fluttering Wings, Fluttering Echoes",
+  "run": [
+   "moth_frames.py",
+   "make_figures.py"
+  ],
+  "modules": [
+   "flutter.py"
+  ],
+  "seconds": 11,
+  "figures": [
+   "cf.pdf",
+   "fm.pdf",
+   "fmstft.pdf",
+   "geometry.pdf",
+   "jamf.pdf",
+   "moth_frames.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "06.1 - From Call to Image",
+  "title": "From Call to Image",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 14,
+  "figures": [
+   "array.pdf",
+   "beam.pdf",
+   "call.pdf",
+   "cfar_os.pdf",
+   "energyscape.pdf",
+   "numbers.tex",
+   "scene.pdf",
+   "signals.pdf",
+   "zerophase.pdf"
+  ]
+ },
+ {
+  "chapter": "06.2 - The Point-Spread Function of an Array",
+  "title": "The Point-Spread Function of an Array",
+  "run": [
+   "rework_reijniers.py",
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 429,
+  "figures": [
+   "cuts.pdf",
+   "disc.pdf",
+   "ertis.pdf",
+   "frame.pdf",
+   "image.pdf",
+   "line.pdf",
+   "maps.pdf",
+   "numbers.tex",
+   "projection.pdf",
+   "reijniers_projected.pdf",
+   "sine.pdf"
+  ]
+ },
+ {
+  "chapter": "06.3 - Delay-and-Sum",
+  "title": "Delay-and-Sum: the Standard Imaging Algorithm",
+  "run": [
+   "arrays2013.py",
+   "grating.py",
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 66,
+  "figures": [
+   "arrays.pdf",
+   "broadband.pdf",
+   "cov.pdf",
+   "frame.pdf",
+   "grating.pdf",
+   "idea.pdf",
+   "numbers.tex",
+   "ula.pdf",
+   "ura.pdf"
+  ]
+ },
+ {
+  "chapter": "06.4 - Why LAEAP",
+  "title": "An Equal-Area Map of the Hemisphere",
+  "run": [
+   "posing.py",
+   "posing_grid.py",
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 40,
+  "figures": [
+   "bp2d.pdf",
+   "cells.pdf",
+   "hrtf.pdf",
+   "numbers.tex",
+   "posing.pdf",
+   "sampling.pdf"
+  ]
+ },
+ {
+  "chapter": "07.1 - Beyond Delay-and-Sum",
+  "title": "Beyond Delay-and-Sum",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [
+   "hires.py"
+  ],
+  "seconds": 90,
+  "figures": [
+   "cuts.pdf",
+   "das.pdf",
+   "eig.pdf",
+   "model.pdf",
+   "numbers.tex",
+   "robust.pdf",
+   "setup.pdf",
+   "sparse.pdf"
+  ]
+ },
+ {
+  "chapter": "07.2 - Correlated Sources and Spatial Smoothing",
+  "title": "Correlated Sources and Spatial Smoothing",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [
+   "subarrays.py"
+  ],
+  "seconds": 5,
+  "figures": [
+   "fail.pdf",
+   "medium.pdf",
+   "numbers.tex",
+   "rank.pdf",
+   "scene.pdf",
+   "simple.pdf",
+   "smoothing.pdf",
+   "subarrays.pdf"
+  ]
+ },
+ {
+  "chapter": "07.3 - Multiplying Instead of Adding",
+  "title": "Multiplying Instead of Adding",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [
+   "sim.py"
+  ],
+  "seconds": 83,
+  "figures": [
+   "cuts.pdf",
+   "images.pdf",
+   "numbers.tex",
+   "setup.pdf",
+   "twosource.pdf"
+  ]
+ },
+ {
+  "chapter": "07.4 - Sparse Sampling and L1 Reconstruction",
+  "title": "Sparse Sampling and L1 Reconstruction",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 64,
+  "figures": [
+   "acquisition.pdf",
+   "balls.pdf",
+   "coherence.pdf",
+   "ertis.pdf",
+   "grid.pdf",
+   "group.pdf",
+   "idea.pdf",
+   "ista.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "07.5 - Deconvolving the Energyscape",
+  "title": "Deconvolving the Energyscape",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 136,
+  "figures": [
+   "broadband.pdf",
+   "ertis.pdf",
+   "idea.pdf",
+   "inverse.pdf",
+   "methods.pdf",
+   "model.pdf",
+   "numbers.tex",
+   "weak.pdf"
+  ]
+ },
+ {
+  "chapter": "07.6 - From Image to Detections, With Error Bars",
+  "title": "From Image to Detections, With Their Uncertainty",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 97,
+  "figures": [
+   "ertis.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "07.7 - Before the Image",
+  "title": "Noise Suppression Algorithms",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 134,
+  "figures": [
+   "broadband.pdf",
+   "fingerprint.pdf",
+   "images.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "08.1 - Two Ears, One Emitter",
+  "title": "Two Ears, One Emitter",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 7,
+  "figures": [
+   "cone.pdf",
+   "directional.pdf",
+   "heads.pdf",
+   "idea.pdf",
+   "numbers.tex",
+   "pairs.pdf",
+   "pdisc.pdf",
+   "twoechoes.pdf",
+   "twopoint.pdf"
+  ]
+ },
+ {
+  "chapter": "08.2 - The Head-Related Transfer Function",
+  "title": "The Head-Related Transfer Function",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 15,
+  "figures": [
+   "elevation.pdf",
+   "ertis.pdf",
+   "head.pdf",
+   "horizontal.pdf",
+   "info.pdf",
+   "measure.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "species.pdf"
+  ]
+ },
+ {
+  "chapter": "08.3 - From Spectrum to Direction",
+  "title": "From Spectrum to Direction",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 26,
+  "figures": [
+   "array.pdf",
+   "bayes.pdf",
+   "horizontal.pdf",
+   "idea.pdf",
+   "movement.pdf",
+   "numbers.tex",
+   "overlap.pdf",
+   "unknown.pdf"
+  ]
+ },
+ {
+  "chapter": "08.4 - Beam Steering in Nose-Emitting Bats",
+  "title": "Beam Steering in Nose-Emitting Bats",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 8,
+  "figures": [
+   "apertures.tex",
+   "baffle.pdf",
+   "check.pdf",
+   "ertis.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "pair.pdf",
+   "species.pdf",
+   "steer.pdf"
+  ]
+ },
+ {
+  "chapter": "09.1 - Building a Bat Head",
+  "title": "Building a Bat Head",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 20,
+  "figures": [
+   "builds.pdf",
+   "gain.pdf",
+   "head.pdf",
+   "localize.pdf",
+   "message.pdf",
+   "notch.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "09.2 - Ears or Arrays",
+  "title": "Ears or Arrays?",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 6,
+  "figures": [
+   "arraymeas_color.png",
+   "message.pdf",
+   "numbers.tex",
+   "synth.pdf"
+  ]
+ },
+ {
+  "chapter": "10.1 - Emitters, Apertures and Baffles",
+  "title": "Emitters, Apertures and Baffles",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 6,
+  "figures": [
+   "ertis.pdf",
+   "line.pdf",
+   "measured.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "piston.pdf",
+   "tradeoff.pdf"
+  ]
+ },
+ {
+  "chapter": "10.2 - Transducers Are Not Linear",
+  "title": "The Polaroid Transducer",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 14,
+  "figures": [
+   "call.pdf",
+   "force.pdf",
+   "numbers.tex",
+   "shape.pdf",
+   "transducer.pdf"
+  ]
+ },
+ {
+  "chapter": "10.3 - Microphones",
+  "title": "Microphones: MEMS, Condenser and the Very Small",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 7,
+  "figures": [
+   "ertis.pdf",
+   "message.pdf",
+   "noise.pdf",
+   "numbers.tex",
+   "port.pdf"
+  ]
+ },
+ {
+  "chapter": "10.4 - From One Bit at 4.5 MHz to 450 kHz",
+  "title": "From One Bit at 4.5 MHz to 450 kHz",
+  "run": [
+   "digitize_jan.py",
+   "raw_pdm.py",
+   "make_figures.py",
+   "analysis.py"
+  ],
+  "modules": [
+   "modulator.py"
+  ],
+  "seconds": 120,
+  "figures": [
+   "filters.pdf",
+   "numbers.tex",
+   "output.pdf",
+   "pdm.pdf",
+   "shaping.pdf"
+  ]
+ },
+ {
+  "chapter": "11.1 - Anatomy of an Array Sonar",
+  "title": "Anatomy of an Array Sonar",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [
+   "rtis.py"
+  ],
+  "seconds": 4,
+  "figures": [
+   "budget.pdf",
+   "cycle.pdf",
+   "numbers.tex",
+   "timeline.pdf"
+  ]
+ },
+ {
+  "chapter": "11.2 - Where the Computing Happens",
+  "title": "Where the Computing Happens: Microcontrollers, FPGAs and GPUs",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 3,
+  "figures": [
+   "budget.pdf",
+   "generations.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "roofline.pdf"
+  ]
+ },
+ {
+  "chapter": "11.3 - Synchronizing Sonars",
+  "title": "Synchronizing Sonars",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [
+   "ghosts.py"
+  ],
+  "seconds": 12,
+  "figures": [
+   "ghosts.pdf",
+   "mseq.pdf",
+   "numbers.tex",
+   "snr.pdf",
+   "waterfall.pdf"
+  ]
+ },
+ {
+  "chapter": "12.1 - Spatial Sampling, Part 1",
+  "title": "Spatial Sampling, Part 1: The Aperture",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 8,
+  "figures": [
+   "dircos.pdf",
+   "ertis.pdf",
+   "lattice.pdf",
+   "message.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "12.2 - Why Random Arrays",
+  "title": "Why Random Arrays?",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 112,
+  "figures": [
+   "bandwidth.pdf",
+   "freqs.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "12.3 - Sizing an Array",
+  "title": "Sizing an Array",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [
+   "rtis.py"
+  ],
+  "seconds": 10,
+  "figures": [
+   "cost.pdf",
+   "message.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "12.4 - MIMO Sonar and the Virtual Array",
+  "title": "MIMO Sonar and the Virtual Array",
+  "run": [
+   "paper_figures.py",
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 130,
+  "figures": [
+   "codes.pdf",
+   "ertis.pdf",
+   "gain.pdf",
+   "message.pdf",
+   "mimo2019_layout.pdf",
+   "numbers.tex",
+   "velocity.pdf",
+   "virtual.pdf"
+  ]
+ },
+ {
+  "chapter": "12.5 - Spatial Sampling, Part 2",
+  "title": "Spatial Sampling, Part 2: The Directions",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 49,
+  "figures": [
+   "confusion.pdf",
+   "ertis.pdf",
+   "laeap.pdf",
+   "lattice.pdf",
+   "message.pdf",
+   "metric2017.pdf",
+   "numbers.tex",
+   "ula.pdf"
+  ]
+ },
+ {
+  "chapter": "13.1 - Points, Walls and Corners",
+  "title": "Points, Walls and Corners",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [
+   "sim2d.py"
+  ],
+  "seconds": 14,
+  "figures": [
+   "corner.pdf",
+   "corridors.pdf",
+   "pillar.pdf",
+   "wall.pdf"
+  ]
+ },
+ {
+  "chapter": "13.2 - Acoustic Flow",
+  "title": "Acoustic Flow",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 8,
+  "figures": [
+   "corridor.pdf",
+   "ego.pdf",
+   "flow.pdf",
+   "numbers.tex",
+   "ttc.pdf"
+  ]
+ },
+ {
+  "chapter": "13.3 - Subsumption",
+  "title": "Subsumption: Layered Behaviors From Sonar",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 13,
+  "figures": [
+   "ertis.pdf",
+   "flow.pdf",
+   "idea.pdf",
+   "numbers.tex",
+   "robot.pdf",
+   "zones.pdf"
+  ]
+ },
+ {
+  "chapter": "13.4 - Motion as an Aperture",
+  "title": "Motion as an Aperture: Synthetic Aperture Sonar",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 93,
+  "figures": [
+   "focus.pdf",
+   "idea.pdf",
+   "isar.pdf",
+   "numbers.tex",
+   "sampling.pdf"
+  ]
+ },
+ {
+  "chapter": "14.1 - Where Is the Robot",
+  "title": "Where Is the Robot? Poses, Frames and Transforms",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 7,
+  "figures": [
+   "compose.pdf",
+   "ellipse.pdf",
+   "idea.pdf",
+   "numbers.tex",
+   "tilt.pdf"
+  ]
+ },
+ {
+  "chapter": "14.2 - Odometry and Its Drift",
+  "title": "Odometry and Its Drift",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 6,
+  "figures": [
+   "banana.pdf",
+   "growth.pdf",
+   "idea.pdf",
+   "numbers.tex",
+   "real.pdf"
+  ]
+ },
+ {
+  "chapter": "14.3 - Pose Graphs",
+  "title": "Pose Graphs",
+  "run": [
+   "replot_rtisslam3d.py",
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 37,
+  "figures": [
+   "attitude.pdf",
+   "chain.pdf",
+   "false.pdf",
+   "idea.pdf",
+   "numbers.tex",
+   "rtisslam3d_trajectory.pdf"
+  ]
+ },
+ {
+  "chapter": "14.4 - Have I Been Here Before",
+  "title": "Have I Been Here Before? Data Association and Loop Closure With Sonar",
+  "run": [
+   "real_hall_figure.py",
+   "make_figures.py"
+  ],
+  "modules": [
+   "sim.py"
+  ],
+  "seconds": 30,
+  "figures": [
+   "hard.pdf",
+   "idea.pdf",
+   "numbers.tex",
+   "real_hall.pdf",
+   "verifier.pdf",
+   "views.pdf"
+  ]
+ },
+ {
+  "chapter": "14.5 - Two Sonar Maps",
+  "title": "Two Sonar Maps: BatSLAM 2.0 and RTISSLAM",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 10,
+  "figures": [
+   "message.pdf",
+   "numbers.tex",
+   "specular.pdf"
+  ]
+ },
+ {
+  "chapter": "14.6 - One Model Does Not Fit All Reflectors",
+  "title": "Landmark Models for Acoustics",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 42,
+  "figures": [
+   "classify.pdf",
+   "ertis.pdf",
+   "idea.pdf",
+   "numbers.tex",
+   "poses.pdf"
+  ]
+ },
+ {
+  "chapter": "15.1 - Simulating Echoes",
+  "title": "Simulating Echoes",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [
+   "echosim.py"
+  ],
+  "seconds": 89,
+  "figures": [
+   "ertis.pdf",
+   "idea.pdf",
+   "numbers.tex",
+   "plate.pdf",
+   "real.pdf",
+   "room.pdf"
+  ]
+ },
+ {
+  "chapter": "15.2 - Ray Tracing Real Geometry",
+  "title": "Ray Tracing Real Geometry",
+  "run": [
+   "raytrace.py",
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 9,
+  "figures": [
+   "drive.pdf",
+   "ears.pdf",
+   "ertis.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "rays.pdf"
+  ]
+ },
+ {
+  "chapter": "16.1 - Your Own Motion Is the Teacher",
+  "title": "Your Own Motion Can Be Your Teacher",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 3,
+  "figures": [
+   "directivity.pdf",
+   "idea.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "16.2 - Why We Learn an HRTF With a Small MLP",
+  "title": "Learning the Ears of a Bat",
+  "run": [
+   "make_head.py",
+   "make_figures.py"
+  ],
+  "modules": [
+   "sphere.py"
+  ],
+  "seconds": 11,
+  "figures": [
+   "compare.pdf",
+   "errors.pdf",
+   "ertf_learned.pdf",
+   "features.pdf",
+   "head.pdf",
+   "head.png",
+   "hrtf.pdf",
+   "learn_motion.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "16.3 - Learning the Array's Own PSF",
+  "title": "Learning the Point-Spread Function of an Array",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [
+   "selfcal.py"
+  ],
+  "seconds": 7,
+  "figures": [
+   "covariance.pdf",
+   "departs.pdf",
+   "ertis.pdf",
+   "idea.pdf",
+   "images.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "17.1 - Neural Reflectivity Fields",
+  "title": "Neural Reflectivity Fields",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [
+   "nerf2d.py"
+  ],
+  "seconds": 34,
+  "figures": [
+   "ertis.pdf",
+   "message.pdf",
+   "mirror.pdf",
+   "needs.pdf",
+   "numbers.tex",
+   "phase.pdf",
+   "sononerf.pdf"
+  ]
+ },
+ {
+  "chapter": "17.2 - Gaussian Splatting for Sonar",
+  "title": "Gaussian Splatting for Sonar",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 28,
+  "figures": [
+   "coherent.pdf",
+   "ertis.pdf",
+   "fit.pdf",
+   "idea.pdf",
+   "numbers.tex",
+   "splat.pdf"
+  ]
+ },
+ {
+  "chapter": "17.3 - From Sonar to LiDAR",
+  "title": "From Sonar to LiDAR",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 85,
+  "figures": [
+   "idea.pdf",
+   "numbers.tex",
+   "results.pdf"
+  ]
+ },
+ {
+  "chapter": "18.1 - Recognizing Things by Their Echoes",
+  "title": "Recognizing Things by Their Echoes",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 18,
+  "figures": [
+   "aliasing.pdf",
+   "classifiers.pdf",
+   "message.pdf",
+   "modulation.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "18.2 - Learning to Drive From Echoes",
+  "title": "Learning to Drive From Echoes",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [
+   "corridor_sim.py"
+  ],
+  "seconds": 4,
+  "figures": [
+   "idea.pdf",
+   "numbers.tex",
+   "shift.pdf"
+  ]
+ },
+ {
+  "chapter": "18.3 - Where Should a Sonar Look Next",
+  "title": "Where Should a Sonar Look Next?",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 4,
+  "figures": [
+   "limits.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "step.pdf",
+   "templates.pdf"
+  ]
+ },
+ {
+  "chapter": "19.1 - Bats Use Acoustic Mirrors",
+  "title": "Bats Use Acoustic Mirrors",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 14,
+  "figures": [
+   "bats.pdf",
+   "ertis.pdf",
+   "message.pdf",
+   "mirror.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "19.2 - Flowers That Want to Be Found",
+  "title": "Flowers That Want to Be Found",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 12,
+  "figures": [
+   "bounces.pdf",
+   "clutter.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "rays.pdf",
+   "simon.pdf"
+  ]
+ },
+ {
+  "chapter": "20.1 - Finding Air Leaks",
+  "title": "Finding Air Leaks",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 26,
+  "figures": [
+   "ertis.pdf",
+   "idea.pdf",
+   "map.pdf",
+   "numbers.tex"
+  ]
+ },
+ {
+  "chapter": "20.2 - Dust, Fog and Mud",
+  "title": "Dust, Fog and Mud",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [],
+  "seconds": 4,
+  "figures": [
+   "fusion.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "particles.pdf"
+  ]
+ },
+ {
+  "chapter": "20.3 - Echolocation With Radio Waves",
+  "title": "Echolocation With Radio Waves",
+  "run": [
+   "make_figures.py"
+  ],
+  "modules": [
+   "rework_tro.py"
+  ],
+  "seconds": 6,
+  "figures": [
+   "ertf_bat.pdf",
+   "ertf_radar.pdf",
+   "message.pdf",
+   "numbers.tex",
+   "robot_radar.pdf",
+   "spectral.pdf"
+  ]
+ },
+ {
+  "chapter": "21.1 - Conclusions and Open Questions",
+  "title": "Conclusions and Open Questions",
+  "run": [],
+  "modules": [
+   "make_figures.py"
+  ],
+  "seconds": 0,
+  "figures": []
+ }
+]
