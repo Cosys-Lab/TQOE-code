@@ -653,8 +653,10 @@ def run_ears():
 def fig_ears():
     D = cached("ears_points", run_ears)
     H = hrtf()
+    # Jan, 15.2 v2: "could we make these figures wider without increasing height?": the same height, the panels
+    # spread over the whole width
     fig = plt.figure(figsize=(7.2, 2.7))
-    gs = fig.add_gridspec(1, 3, width_ratios=[0.8, 1.1, 1.1], wspace=0.55)
+    gs = fig.add_gridspec(1, 3, width_ratios=[0.9, 1.35, 1.35], wspace=0.38, left=0.075, right=0.99)
     ax = fig.add_subplot(gs[0])
     for k, (th, ph, r) in enumerate(POINTS):
         u = np.array([np.cos(np.radians(th)), np.sin(np.radians(th))]) * r * np.cos(np.radians(ph))
@@ -910,10 +912,42 @@ def fig_drive():
     num("pedR", PED["r"] * 100)
 
 
+def fig_head():
+    """The mesh of P. discolor next to the HRTF level of its two ears on LAEAP discs at three frequencies (Jan, 15.2
+    v2: "maybe show some leap discs of pdisc hrtf here?"). Each disc is in dB re its own maximum."""
+    from laeap import disk, from_azel
+    from matplotlib.cm import ScalarMappable
+    from matplotlib.colors import Normalize
+    H = hrtf()
+    mesh = plt.imread(HERE.parent / "photos" / "library" / "pdisc_mesh.jpg")
+    freqs = (40, 60, 80)
+    fig = plt.figure(figsize=(7.2, 2.75))
+    ax = fig.add_axes([0.0, 0.08, 0.44, 0.8])
+    ax.imshow(mesh)
+    ax.set_axis_off()
+    ax.set_title("a) The Mesh, Front and Left Side", loc="left", fontsize=8.5)
+    x0, w, g = 0.47, 0.142, 0.012
+    for r, (key, ear) in enumerate((("L", "Left"), ("R", "Right"))):
+        for c, f0 in enumerate(freqs):
+            k = int(np.argmin(abs(H["f"] - f0)))
+            M = H[key][:, :, k].astype(float)
+            X, Y, img = from_azel(M - np.nanmax(M), H["az"], H["el"])
+            ax = fig.add_axes([x0 + c * (w + g), 0.5 - r * 0.44, w, 0.4])
+            disk(ax, X, Y, np.maximum(img, -30), -30, 0, CMAP)
+            letter = "bcdefg"[r * 3 + c]
+            ax.set_title(f"{letter}) {ear}, {f0} kHz", fontsize=8.5, pad=2)
+    cax = fig.add_axes([x0 + 3 * (w + g) + 0.005, 0.12, 0.012, 0.7])
+    cb = fig.colorbar(ScalarMappable(Normalize(-30, 0), CMAP), cax=cax)
+    cb.set_label("dB", fontsize=8)
+    cb.ax.tick_params(labelsize=7)
+    fig.savefig(FIG / "head.pdf", dpi=300)
+    plt.close(fig)
+
+
 def main():
     FIG.mkdir(exist_ok=True)
     apply()
-    which = sys.argv[1:] or ["message", "rays", "ears", "ertis", "drive"]
+    which = sys.argv[1:] or ["message", "rays", "head", "ears", "ertis", "drive"]
     for w in which:
         t = time.time()
         globals()[f"fig_{w}"]()

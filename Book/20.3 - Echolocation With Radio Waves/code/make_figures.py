@@ -25,7 +25,7 @@ from scipy.signal import hilbert
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE.parents[1] / "common"))
 from laeap import disk, from_azel, laeap_xy  # noqa: E402
-from plotstyle import AMBER, CMAP, GREY, MAGENTA, TEAL, apply, print_lines  # noqa: E402,F401
+from plotstyle import AMBER, CMAP, GREY, MAGENTA, TEAL, apply, available, print_lines  # noqa: E402,F401
 
 import rework_tro  # noqa: E402
 
@@ -239,7 +239,8 @@ def fig_ertf():
         pk.append((AZ[ia], EL[ie]))
     num("pkAzEighty", pk[0][0]); num("pkElEighty", pk[0][1])
     num("pkAzHundredTwenty", pk[2][0]); num("pkElHundredTwenty", pk[2][1])
-    rework_tro.ertf_radar(DATA / "schouten2019tro_fig3_ertf.pdf", FIG / "ertf_radar.pdf", CMAP, INK)
+    if available(DATA / "schouten2019tro_fig3_ertf.pdf"):
+        rework_tro.ertf_radar(DATA / "schouten2019tro_fig3_ertf.pdf", FIG / "ertf_radar.pdf", CMAP, INK)
 
 
 def crop_pdf(src, dst, rect):
@@ -454,8 +455,9 @@ def main():
     lay = dict(SD=MAGENTA, CF=TEAL, OA=AMBER, CA=GREY, CD=INK)
     names = dict(SD="straight drive (SD)", CF="corridor following (CF)", OA="obstacle avoidance (OA)",
                  CA="collision avoidance (CA)", CD="collision detection (CD)")
-    tro = rework_tro.robot_data(DATA / "schouten2019tro_fig8_behaviors.pdf", DATA / "schouten2019tro_fig9_slam.pdf")
-    rework_tro.robot(tro, FIG / "robot_radar.pdf", lay, names, (GREY, INK, MAGENTA))
+    src = (DATA / "schouten2019tro_fig8_behaviors.pdf", DATA / "schouten2019tro_fig9_slam.pdf")
+    if available(*src):
+        rework_tro.robot(rework_tro.robot_data(*src), FIG / "robot_radar.pdf", lay, names, (GREY, INK, MAGENTA))
     fig_spectral()
     write_numbers()
 

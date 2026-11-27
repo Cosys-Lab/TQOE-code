@@ -10,6 +10,7 @@ yet. The figures they make are in the book.
 | 03.2 - How Small Can We See | paper_figures.py | reads material that does not ship: data/flrtis_moth_overlay.jpg (from the FL-RTIS paper (IEEE Sensors Letters 2025): licence to check) |
 | 04.1 - The Matched Filter | paper_figures.py | reads material that does not ship: data/pole_echo_measured.npz (digitized from a paper raster: licence to check) |
 | 05.1 - A Bat's Sonar in Numbers | rework_paper_figures.py | needs a source outside the book (FileNotFoundError) |
+| 06.2 - The Point-Spread Function of an Array | rework_reijniers.py | reads material that does not ship: figures/reijniers_psf.pdf (a paper figure or a large cache) |
 | 06.3 - Delay-and-Sum | paper_figures.py | reads material that does not ship: data/two_poles_measured.npz (digitized from laurijssen2026: licence to check); photo measured_two_poles_angle.pdf (rights); photo measured_two_poles_range.pdf (rights) |
 | 07.6 - From Image to Detections, With Error Bars | tro2013.py | reads material that does not ship: data/tro2013_fig7.npz (from Steckel et al., IEEE T-RO 2013 (not open access)) |
 | 08.1 - Two Ears, One Emitter | prepare_data.py | needs a source outside the book (FileNotFoundError) |
@@ -31,7 +32,9 @@ yet. The figures they make are in the book.
 | 13.3 - Subsumption | rework_paper_figures.py | needs a source outside the book (FileNotFoundError) |
 | 14.1 - Where Is the Robot | rework_paper_figures.py | needs a source outside the book (FileNotFoundError) |
 | 14.2 - Odometry and Its Drift | rework_paper_figures.py | needs a source outside the book (FileNotFoundError) |
+| 14.3 - Pose Graphs | replot_rtisslam3d.py | reads material that does not ship: data/rtisslam3d_trajectory_paper.pdf (a paper figure of the RTISSLAM-3D paper) |
 | 14.3 - Pose Graphs | rework_paper_figures.py | needs a source outside the book (FileNotFoundError) |
+| 14.4 - Have I Been Here Before | real_hall_figure.py | reads material that does not ship: data/batslam2_real_world.pdf (a paper figure of the BatSLAM2 paper) |
 | 14.4 - Have I Been Here Before | rework_paper_figures.py | needs a source outside the book (FileNotFoundError) |
 | 14.5 - Two Sonar Maps | rework_paper_figures.py | needs a source outside the book (FileNotFoundError) |
 | 14.6 - One Model Does Not Fit All Reflectors | rework_paper_figures.py | needs a source outside the book (FileNotFoundError) |

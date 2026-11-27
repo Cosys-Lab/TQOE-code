@@ -274,11 +274,10 @@
   "chapter": "06.2 - The Point-Spread Function of an Array",
   "title": "The Point-Spread Function of an Array",
   "run": [
-   "rework_reijniers.py",
    "make_figures.py"
   ],
   "modules": [],
-  "seconds": 429,
+  "seconds": 428,
   "figures": [
    "cuts.pdf",
    "disc.pdf",
@@ -289,7 +288,6 @@
    "maps.pdf",
    "numbers.tex",
    "projection.pdf",
-   "reijniers_projected.pdf",
    "sine.pdf"
   ]
  },
@@ -882,36 +880,32 @@
   "chapter": "14.3 - Pose Graphs",
   "title": "Pose Graphs",
   "run": [
-   "replot_rtisslam3d.py",
    "make_figures.py"
   ],
   "modules": [],
-  "seconds": 37,
+  "seconds": 33,
   "figures": [
    "attitude.pdf",
    "chain.pdf",
    "false.pdf",
    "idea.pdf",
-   "numbers.tex",
-   "rtisslam3d_trajectory.pdf"
+   "numbers.tex"
   ]
  },
  {
   "chapter": "14.4 - Have I Been Here Before",
   "title": "Have I Been Here Before? Data Association and Loop Closure With Sonar",
   "run": [
-   "real_hall_figure.py",
    "make_figures.py"
   ],
   "modules": [
    "sim.py"
   ],
-  "seconds": 30,
+  "seconds": 24,
   "figures": [
    "hard.pdf",
    "idea.pdf",
    "numbers.tex",
-   "real_hall.pdf",
    "verifier.pdf",
    "views.pdf"
   ]

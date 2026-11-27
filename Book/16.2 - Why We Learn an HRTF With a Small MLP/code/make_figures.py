@@ -20,7 +20,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parents[1]                     # the topic folder (scripts live in code/)
 sys.path.insert(0, str(HERE.parents[1] / "common"))
-from plotstyle import AMBER, CMAP, GREY, MAGENTA, TEAL, apply  # noqa: E402
+from plotstyle import AMBER, CMAP, GREY, MAGENTA, TEAL, apply, available  # noqa: E402
 from laeap import disk, from_azel, graticule, laeap_grid, laeap_xy  # noqa: E402
 from sphere import real_sh  # noqa: E402
 
@@ -366,7 +366,8 @@ def main():
     fig_compare(dn, dc)
     fig_errors(mn, mc)
     fig_learn_motion()
-    fig_ertf()
+    if available(DATA / "hrtf_fig2_learning.pdf"):
+        fig_ertf()
     write_numbers(mn, mc)
 
 

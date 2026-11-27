@@ -18,6 +18,10 @@ from matplotlib.collections import PolyCollection
 HERE = Path(__file__).resolve().parents[1]                     # the topic folder (scripts live in code/)
 sys.path.insert(0, str(HERE.parents[1] / "common"))
 from plotstyle import GREY, MAGENTA, TEAL, apply  # noqa: E402
+import matplotlib.patheffects as pe  # noqa: E402
+
+INK = "#252D32"
+HALO = [pe.withStroke(linewidth=3, foreground="white")]       # labels stay legible over the mesh
 
 LIGHT = np.array([0.35, 0.45, 0.82])
 AZ_U, EL_U = 45.0, 30.0          # the example direction, degrees
@@ -57,9 +61,10 @@ def draw_head(ax, v, faces, R, alpha=1.0):
 def arrow(ax, R, a, b, color, lw=1.6, label=None, off=(0, 0), **kw):
     pa, pb = (np.asarray(a) @ R.T)[:2], (np.asarray(b) @ R.T)[:2]
     ax.annotate("", pb, pa, arrowprops=dict(arrowstyle="-|>", color=color, lw=lw, shrinkA=0, shrinkB=0,
-                                            mutation_scale=12), annotation_clip=False)
+                                            mutation_scale=13), annotation_clip=False, zorder=6)
     if label:
-        ax.text(pb[0] + off[0], pb[1] + off[1], label, color=color, ha="center", va="center", **kw)
+        ax.text(pb[0] + off[0], pb[1] + off[1], label, color=color, ha="center", va="center", zorder=7,
+                path_effects=HALO, **kw)
 
 
 def main():
@@ -100,30 +105,34 @@ def main():
     # b) oblique view, head frame and one direction
     ax = axs[1]
     R = view(-30, 22)
-    ph = draw_head(ax, v, faces, R, alpha=0.6)                                      # mm from here on
+    # Jan, 16.2 v3: "dont love the coordinate systems visually": the frame in the colors of chapter 0.5 (x magenta,
+    # y teal, z grey, the direction in ink), a lighter mesh behind it, labels with a white halo
+    ph = draw_head(ax, v, faces, R, alpha=0.3)                                      # mm from here on
     L = 30.0
-    arrow(ax, R, [0, 0, 0], [L, 0, 0], "k", label=r"$x$ (forward)", off=(-2, -4))
-    arrow(ax, R, [0, 0, 0], [0, L, 0], "k", label=r"$y$ (left)", off=(4, -3))
-    arrow(ax, R, [0, 0, 0], [0, 0, L * 0.8], "k", label=r"$z$ (up)", off=(0, 3))
+    arrow(ax, R, [0, 0, 0], [L, 0, 0], MAGENTA, lw=2.0, label=r"$x$", off=(-1, -3.5), fontsize=12)
+    arrow(ax, R, [0, 0, 0], [0, L, 0], TEAL, lw=2.0, label=r"$y$", off=(3.5, -1), fontsize=12)
+    arrow(ax, R, [0, 0, 0], [0, 0, L * 0.8], GREY, lw=2.0, label=r"$z$", off=(0, 3), fontsize=12)
     a, e = np.radians(AZ_U), np.radians(EL_U)
     u = np.array([np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)])
     uh = np.array([np.cos(a), np.sin(a), 0.0])
     Lu = 32.0
-    arrow(ax, R, [0, 0, 0], Lu * u, MAGENTA, lw=2.0, label=r"$\vec{u}(\psi)$", off=(2, 4))
+    arrow(ax, R, [0, 0, 0], Lu * u, INK, lw=1.6, label=r"$\vec{u}(\psi)$", off=(2, 4))
     q = (np.array([Lu * np.cos(e) * uh, Lu * u]) @ R.T)                             # drop line to the plane
-    ax.plot(q[:, 0], q[:, 1], ":", color=GREY, lw=1)
+    ax.plot(q[:, 0], q[:, 1], ":", color=INK, lw=0.9)
     q = (np.array([[0, 0, 0], Lu * np.cos(e) * uh]) @ R.T)
-    ax.plot(q[:, 0], q[:, 1], ":", color=GREY, lw=1)
+    ax.plot(q[:, 0], q[:, 1], ":", color=INK, lw=0.9)
     t = np.linspace(0, a, 30)                                                       # azimuth arc
     arc = (np.stack([np.cos(t), np.sin(t), 0 * t], 1) * 14) @ R.T
-    ax.plot(arc[:, 0], arc[:, 1], color=TEAL, lw=1.5)
+    ax.plot(arc[:, 0], arc[:, 1], color=INK, lw=1.1)
     m = (np.array([np.cos(a / 2), np.sin(a / 2), 0]) * 18) @ R.T
-    ax.text(m[0], m[1], r"$\theta$", color=TEAL, ha="center", va="center")
+    ax.text(m[0], m[1], r"$\theta$", color=INK, ha="center", va="center", path_effects=HALO)
     t = np.linspace(0, e, 30)                                                       # elevation arc
     arc = (np.cos(t)[:, None] * uh + np.sin(t)[:, None] * np.array([0, 0, 1.0])) * 22 @ R.T
-    ax.plot(arc[:, 0], arc[:, 1], color=TEAL, lw=1.5)
+    ax.plot(arc[:, 0], arc[:, 1], color=INK, lw=1.1)
     m = ((np.cos(e / 2) * uh + np.sin(e / 2) * np.array([0, 0, 1.0])) * 17.5) @ R.T
-    ax.text(m[0], m[1], r"$\varphi$", color=TEAL, ha="center", va="center")
+    ax.text(m[0], m[1], r"$\varphi$", color=INK, ha="center", va="center", path_effects=HALO)
+    o0 = np.zeros(3) @ R.T
+    ax.plot(o0[0], o0[1], "o", color=INK, ms=4, zorder=8)                           # origin, between the ears
     tips = np.array([[L, 0, 0], [0, L, 0], [0, 0, L * 0.8], Lu * u]) @ R.T
     pts = np.vstack([ph[:, :2], tips[:, :2]])
     ax.set_xlim(pts[:, 0].min() - 8, pts[:, 0].max() + 12); ax.set_ylim(pts[:, 1].min() - 4, pts[:, 1].max() + 6)

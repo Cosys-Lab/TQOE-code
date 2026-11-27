@@ -62,11 +62,16 @@ def unit(az, el):
     return np.stack(np.broadcast_arrays(np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)), -1)
 
 
-def triad(ax, x0=0.0, y0=0.0, L=0.4, lw=1.6):
-    """The sensor in a top view (x up the page, y to the left): dot, x (magenta) and y (teal)."""
-    ax.annotate("", xy=(x0, y0 + L), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color=MAGENTA, lw=lw))
-    ax.annotate("", xy=(x0 - L, y0), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=lw))
-    ax.plot(x0, y0, "o", color=INK, ms=4, zorder=8)
+def triad(ax, x0=0.0, y0=0.0, L=0.4, lw=2.4):
+    """The sensor in a top view (x up the page, y to the left): dot, x (magenta) and y (teal), labelled and drawn
+    on top of the markers (Jan, 15.1 v2: the triads were too small and hidden)."""
+    for tip, col, lab, off in (((x0, y0 + L), MAGENTA, "$x$", (4, -2)), ((x0 - L, y0), TEAL, "$y$", (-4, 4))):
+        ax.annotate("", xy=tip, xytext=(x0, y0), zorder=20,
+                    arrowprops=dict(arrowstyle="-|>,head_length=0.6,head_width=0.3", color=col, lw=lw,
+                                    shrinkA=0, shrinkB=0))
+        ax.annotate(lab, tip, xytext=off, textcoords="offset points", color=col, fontsize=10, zorder=21,
+                    ha="left" if off[0] > 0 else "right", va="center")
+    ax.plot(x0, y0, "o", color=INK, ms=5, zorder=22)
 
 
 def tv(p):
@@ -147,7 +152,7 @@ def fig_idea():
         ax.plot(*tv(q), "o", mfc="white", mec=col, mew=1.4, ms=6, label="image, " + lab)
         ax.plot(*tv(np.array([[0, 0, 0], q])), color=col, lw=0.8, ls="--")
     ax.plot(*tv(pt.pos[0]), "^", color=INK, ms=6, label="point")
-    triad(ax, L=0.6)
+    triad(ax, L=1.6)
     ax.set_xlim(-5.2, 3.0); ax.set_ylim(-0.6, 7.6); ax.set_aspect("equal", adjustable="datalim")
     ax.set_xlabel(r"$y$ (m)"); ax.set_ylabel(r"$x$ (m)")
     ax.set_xticks([-4, -2, 0, 2]); ax.set_xticklabels(["4", "2", "0", "$-2$"])
@@ -168,8 +173,10 @@ def fig_idea():
     im = ax.pcolormesh(th, rc, P.T, cmap=CMAP, vmin=-45, vmax=0, shading="auto", rasterized=True)
     for q in true.values():
         ax.plot(np.degrees(np.arctan2(q[1], q[0])), np.hypot(q[0], q[1]) + 0.2, "v", mfc="none", mec="w", ms=5)
-    ax.set_xlim(-90, 90); ax.set_ylim(0.3, 4.2)
-    ax.set_xticks([-90, -45, 0, 45, 90])
+    # azimuth positive to the left, drawn to the left, as y in the top view of panel a) (Jan, 15.1 v3: the image
+    # was the other way around)
+    ax.set_xlim(90, -90); ax.set_ylim(0.3, 4.2)
+    ax.set_xticks([90, 45, 0, -45, -90])
     ax.set_xlabel(r"Azimuth $\theta$ (" + DEG + ")"); ax.set_ylabel(r"Range $r$ (m)")
     ax.set_title("c) Image of the Signals", loc="left", fontsize=9.5)
     cb = fig.colorbar(im, ax=ax, fraction=0.06, pad=0.03); cb.set_label("dB", fontsize=8)
@@ -215,7 +222,7 @@ def fig_room():
             rx = np.array([x0, x0, x0 + ROOM_HI[0] - ROOM_LO[0], x0 + ROOM_HI[0] - ROOM_LO[0], x0])
             ry = np.array([y0, y0 + ROOM_HI[1] - ROOM_LO[1], y0 + ROOM_HI[1] - ROOM_LO[1], y0, y0])
             ax.plot(-ry, rx, color=INK, lw=2.0 if nx == ny == 0 else 0.4, alpha=1 if nx == ny == 0 else 0.5)
-    triad(ax, L=0.9)
+    triad(ax, L=3.2)
     ax.set_xlim(-8, 8); ax.set_ylim(-9, 13); ax.set_aspect("equal")
     ax.set_xlabel(r"$y$ (m)"); ax.set_ylabel(r"$x$ (m)")
     ax.set_xticks([-6, 0, 6]); ax.set_xticklabels(["6", "0", "$-6$"])
@@ -341,14 +348,18 @@ def energyscape(x, mics, call, th, k0):
     return rc, 20 * np.log10(E / ref + 1e-9)
 
 
-def draw_es(ax, fig, th, rc, P, title, vmin=-45, marks=True, r0=0.25):
+def draw_es(ax, fig, th, rc, P, title, vmin=-45, marks=True, r0=0.25, note=None):
     im = ax.pcolormesh(th, rc, P.T, cmap=CMAP, vmin=vmin, vmax=0, shading="auto", rasterized=True)
     if marks:
         for o in OBJECTS:
             ax.plot(np.degrees(np.arctan2(o[1], o[0])), np.linalg.norm(o) + 0.3, "v", mfc="none", mec="w", ms=5)
-    ax.set_xlim(-90, 90); ax.set_xticks([-90, -45, 0, 45, 90]); ax.set_ylim(r0, 6.0)
+    ax.set_xlim(90, -90); ax.set_xticks([90, 45, 0, -45, -90]); ax.set_ylim(r0, 6.0)   # left to the left
     ax.set_xlabel(r"Azimuth $\theta$ (" + DEG + ")"); ax.set_ylabel(r"Range $r$ (m)")
     ax.set_title(title, loc="left", fontsize=9.5)
+    if note:                                   # Jan, 15.1 v4: 'nothing is here???' (the objects are lost)
+        o = OBJECTS[0]
+        ax.annotate(note, (np.degrees(np.arctan2(o[1], o[0])), np.linalg.norm(o) + 0.5), xytext=(35, 4.75),
+                    color="w", fontsize=7.5, ha="center", arrowprops=dict(arrowstyle="-", color="w", lw=0.6))
     cb = fig.colorbar(im, ax=ax, fraction=0.06, pad=0.03); cb.set_label("dB", fontsize=8)
 
 
@@ -400,7 +411,7 @@ def fig_ertis():
     for o in OBJECTS:
         ax.plot(*tv(o), "^", color=INK, ms=6)
         ax.annotate(f"$z = {o[2]:.1f}$ m", tv(o), xytext=(5, 3), textcoords="offset points", fontsize=7)
-    triad(ax, L=0.6)
+    triad(ax, L=1.1)
     ax.set_xticks([-4, -2, 0, 2, 4]); ax.set_xticklabels(["4", "2", "0", "$-2$", "$-4$"])
     ax.set_aspect("equal", adjustable="datalim"); ax.set_xlim(-2.6, 2.4); ax.set_ylim(-0.8, 5.3)
     ax.set_xlabel(r"$y$ (m)"); ax.set_ylabel(r"$x$ (m)")
@@ -499,9 +510,9 @@ def fig_real():
     ax.set_xlabel(r"Frequency $f$ (kHz)"); ax.set_ylabel("Power (dB)")
     ax.set_title("b) Noise Spectrum and Response", loc="left", fontsize=9.5)
     ax = fig.add_subplot(gs[1, 0])
-    draw_es(ax, fig, th, rc, Pi, "c) Ideal Simulator", marks=True, r0=0.05)
+    draw_es(ax, fig, th, rc, Pi, "c) Ideal Simulator", marks=True, r0=0.05, note="objects lost in the noise")
     ax = fig.add_subplot(gs[1, 1])
-    draw_es(ax, fig, th, rc, Pr, "d) With Measured Components", marks=True, r0=0.05)
+    draw_es(ax, fig, th, rc, Pr, "d) With Measured Components", marks=True, r0=0.05, note="objects lost in the noise")
     h, lab = fig.axes[0].get_legend_handles_labels()
     h2, lab2 = fig.axes[1].get_legend_handles_labels()
     fig.legend(h + h2, lab + lab2, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), **LEG)

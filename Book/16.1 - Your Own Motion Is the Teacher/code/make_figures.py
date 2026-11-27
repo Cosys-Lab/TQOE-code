@@ -230,7 +230,7 @@ def fig_directivity():
     a.invert_xaxis()
     a.set_xlabel(r"$y_w$ (m)")
     a.set_ylabel(r"$x_w$ (m)")
-    a.set_title("a) Drive Through the Reflectors", loc="left")
+    a.set_title("a) The Drive", loc="left")
 
     a = ax[1]
     a.plot(thv, g_true_db(thv) - g_true_db(0), color=INK, lw=2.2, label="True $s(\\theta)$")
@@ -257,7 +257,7 @@ def fig_directivity():
     a.yaxis.set_minor_formatter(plt.NullFormatter())
     a.set_xlabel("Number of pings")
     a.set_ylabel("Rms error of $s$ (dB)")
-    a.set_title("c) Error Against the Number of Pings", loc="left")
+    a.set_title("c) Error Over the Pings", loc="left", pad=8)
     h, lab = ax[1].get_legend_handles_labels()
     fig.subplots_adjust(left=0.08, right=0.97, top=0.9, bottom=0.34)
     fig.legend(h, lab, loc="lower center", bbox_to_anchor=(0.5, -0.01), ncol=3, frameon=False, handlelength=2.2)
@@ -301,7 +301,7 @@ def fig_idea():
                           bottom=0.2)
     a = fig.add_subplot(gs[0])
     a.set_xlim(-0.05, 9.55)
-    a.set_ylim(-0.75, 5.25)
+    a.set_ylim(-1.45, 5.25)
     a.axis("off")
 
     def box(x, y, w, h, text, ec, fc="white", lw=1.4, fs=7.5):
@@ -325,19 +325,23 @@ def fig_idea():
     g = 0.1
     for i in range(3):
         arrow((xs[i] + w[i] / 2 + g, y1), (xs[i + 1] - w[i + 1] / 2 - g, y1))
+    # Jan, v4 and v5 ('these are still not good'): no box in the way any more, one straight arrow from Warp to
+    # Render, with the odometry that drives the warp as a label beside it
     arrow((xs[3], y1 - h / 2 - g), (xs[3], y2 + h / 2 + g))
     arrow((xs[3] - w[3] / 2 - g, y2), (xs[2] + w[2] / 2 + g, y2))
     arrow((xs[2] - w[2] / 2 - g, y2), (xs[1] + w[1] / 2 + g, y2))
     arrow((xs[0] + w[0] / 2 + g, y2), (xs[1] - w[1] / 2 - g, y2))
-    box(xs[3], (y1 + y2) / 2, 1.75, 0.95, "odometry\n$\\vec x_t \\rightarrow \\vec x_{t'}$", GREY, "white", lw=0.8,
-        fs=8)
+    a.text(xs[3] - 0.18, (y1 + y2) / 2, "odometry\n$\\vec x_t \\rightarrow \\vec x_{t'}$", ha="right", va="center",
+           fontsize=8, color=GREY, linespacing=1.3)
     arrow((xs[1], y2 + h / 2 + g), (xs[1], y1 - h / 2 - g), col=MAGENTA, ls="--")
     a.text(xs[1] - 0.15, (y1 + y2) / 2, "update $\\mathcal{U}$\nand $\\mathcal{G}$", ha="right", va="center",
            fontsize=8, color=MAGENTA)
-    a.add_patch(FancyArrowPatch((xs[1] + w[1] / 2 + g, y2 + 0.45), (xs[3] - w[3] / 2 - g, y2 + 0.5),
+    # Jan, v4 and v5: the update of the renderer runs under the bottom row, from Compare to Render, where it
+    # crosses nothing
+    a.add_patch(FancyArrowPatch((xs[1], y2 - h / 2 - g), (xs[3], y2 - h / 2 - g),
                                 arrowstyle="-|>", mutation_scale=11, color=MAGENTA, lw=1.2, ls="--",
-                                connectionstyle="arc3,rad=-0.3"))
-    a.text(4.75, -0.55, "learned: magenta frame    fixed by physics: gray frame", fontsize=8, color=INK,
+                                connectionstyle="arc3,rad=0.22"))
+    a.text(4.75, -1.25, "learned: magenta frame    fixed by physics: gray frame", fontsize=8, color=INK,
            ha="center")
     a.set_title("a) Self-Supervised Loop", loc="left")
 
